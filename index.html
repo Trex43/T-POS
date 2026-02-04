@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shan's Valentine Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Core Setup --- */
+        :root {
+            --primary: #ec4899;
+            --dark: #1a0b1a;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #0f0510;
+            color: white;
+            overflow: hidden; /* Prevent scrolling, we use slides */
+            margin: 0;
+            height: 100vh;
+        }
+        .font-script { font-family: 'Great Vibes', cursive; }
+
+        /* --- Slide Mechanics --- */
+        #deck {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: scale(0.9) translateY(50px);
+            z-index: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: scale(1.1) translateY(-100px);
+            opacity: 0;
+        }
+
+        /* --- UI Components --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn {
+            position: fixed;
+            bottom: 30px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 50;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover { background: var(--primary); border-color: var(--primary); transform: scale(1.05); }
+        .nav-prev { left: 30px; }
+        .nav-next { right: 30px; }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+            width: 0%;
+            transition: width 0.5s;
+            z-index: 100;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .animate-heartbeat { animation: heartbeat 1.5s infinite; }
+
+        /* --- Mini Game: Slide 3 --- */
+        #game-area {
+            width: 100%;
+            height: 300px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            cursor: crosshair;
+        }
+        .catch-heart {
+            position: absolute;
+            font-size: 24px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        .catch-heart:active { transform: scale(1.5); }
+
+        /* --- Background Canvas --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Navigation Controls -->
+    <button class="nav-btn nav-prev" onclick="changeSlide(-1)">← Back</button>
+    <button class="nav-btn nav-next" onclick="changeSlide(1)">Next →</button>
+
+    <!-- Slide Deck -->
+    <div id="deck">
+
+        <!-- SLIDE 1: Title -->
+        <div class="slide active" id="slide-0">
+            <div class="animate-float">
+                <div class="text-6xl mb-4">💌</div>
+                <h2 class="text-pink-300 tracking-widest text-sm uppercase mb-2">Interactive Presentation</h2>
+                <h1 class="font-script text-7xl md:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-rose-500 mb-6">
+                    For Shan
+                </h1>
+                <p class="text-gray-300 text-lg">Use Arrow Keys or Buttons to Navigate</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: The Reasons (List) -->
+        <div class="slide" id="slide-1">
+            <div class="glass-card text-left">
+                <h2 class="font-script text-5xl text-pink-400 mb-8 text-center">Why You Are Amazing</h2>
+                <ul class="space-y-4 text-xl text-gray-200">
+                    <li class="flex items-center gap-4 p-3 rounded-lg hover:bg-white/5 transition">
+                        <span class="text-3xl">😂</span>
+                        <span>You make me laugh until my stomach hurts.</span>
+                    </li>
+                    <li class="flex items-center gap-4 p-3 rounded-lg hover:bg-white/5 transition">
+                        <span class="text-3xl">🧠</span>
+                        <span>Your intelligence inspires me every day.</span>
+                    </li>
+                    <li class="flex items-center gap-4 p-3 rounded-lg hover:bg-white/5 transition">
+                        <span class="text-3xl">☕</span>
+                        <span>You bring me coffee (or tea) when I need it.</span>
+                    </li>
+                    <li class="flex items-center gap-4 p-3 rounded-lg hover:bg-white/5 transition">
+                        <span class="text-3xl">🌍</span>
+                        <span>Life is an adventure with you.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Interactive Game -->
+        <div class="slide" id="slide-2">
+            <div class="glass-card">
+                <h2 class="font-script text-4xl text-pink-400 mb-2">Catch My Heart</h2>
+                <p class="text-sm text-gray-300 mb-4">Click 10 hearts to proceed!</p>
+                <div class="flex justify-between text-pink-300 font-bold mb-2 px-4">
+                    <span>Score: <span id="score">0</span>/10</span>
+                    <span id="msg"></span>
+                </div>
+                <div id="game-area">
+                    <!-- Hearts spawn here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: The Poem -->
+        <div class="slide" id="slide-3">
+            <div class="glass-card border-pink-500/30">
+                <h2 class="font-script text-5xl text-white mb-8">Roses are Red...</h2>
+                <div class="space-y-6 text-2xl md:text-3xl font-light italic text-pink-100">
+                    <p>Roses are <span class="text-red-500 font-bold">Red</span>,</p>
+                    <p>Violets are <span class="text-blue-400 font-bold">Blue</span>,</p>
+                    <p>Sugar is <span class="text-yellow-200 font-bold">Sweet</span>,</p>
+                    <p>And so are <span class="text-pink-500 font-bold">You</span>.</p>
+                </div>
+                <div class="mt-8 text-4xl animate-heartbeat">❤️</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Final Question -->
+        <div class="slide" id="slide-4">
+            <div class="glass-card">
+                <h1 class="font-script text-6xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-rose-500 mb-8">
+                    Will You Be My Valentine?
+                </h1>
+                
+                <div class="flex justify-center gap-6 mt-8">
+                    <button onclick="celebrate()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-10 rounded-full text-xl transition transform hover:scale-110 shadow-lg shadow-green-500/50">
+                        YES! 🎉
+                    </button>
+                    <button id="no-btn" class="bg-gray-700 text-white font-bold py-4 px-10 rounded-full text-xl transition absolute">
+                        No 😢
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- Slide Logic --- */
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+            
+            // Update Progress Bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Button visibility
+            document.querySelector('.nav-prev').style.opacity = currentSlide === 0 ? '0.3' : '1';
+            document.querySelector('.nav-next').style.opacity = currentSlide === totalSlides - 1 ? '0.3' : '1';
+            
+            // Trigger mini-game reset if entering slide 3
+            if(currentSlide === 2) initGame();
+        }
+
+        function changeSlide(direction) {
+            if (direction === 1 && currentSlide < totalSlides - 1) {
+                currentSlide++;
+            } else if (direction === -1 && currentSlide > 0) {
+                currentSlide--;
+            }
+            updateSlide();
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        /* --- Mini Game Logic (Slide 3) --- */
+        const gameArea = document.getElementById('game-area');
+        const scoreDisplay = document.getElementById('score');
+        const msgDisplay = document.getElementById('msg');
+        let score = 0;
+        let gameInterval;
+
+        function initGame() {
+            gameArea.innerHTML = '';
+            score = 0;
+            scoreDisplay.innerText = score;
+            msgDisplay.innerText = '';
+            clearInterval(gameInterval);
+            
+            // Spawn hearts
+            gameInterval = setInterval(() => {
+                if(score >= 10) {
+                    clearInterval(gameInterval);
+                    return;
+                }
+                spawnHeart();
+            }, 800);
+        }
+
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.innerText = ['❤️','💖','💕'][Math.floor(Math.random()*3)];
+            heart.className = 'catch-heart';
+            
+            // Random position
+            const x = Math.random() * 90;
+            const y = Math.random() * 90;
+            heart.style.left = x + '%';
+            heart.style.top = y + '%';
+            
+            heart.onclick = () => {
+                score++;
+                scoreDisplay.innerText = score;
+                heart.style.transform = 'scale(2)';
+                heart.style.opacity = '0';
+                setTimeout(() => heart.remove(), 200);
+                
+                if(score >= 10) {
+                    msgDisplay.innerText = "Great! Click Next ->";
+                    msgDisplay.className = "text-green-400 font-bold animate-bounce";
+                }
+            };
+            
+            gameArea.appendChild(heart);
+            
+            // Remove if not clicked
+            setTimeout(() => {
+                if(heart.parentNode) heart.remove();
+            }, 2000);
+        }
+
+        /* --- "No" Button Logic (Slide 5) --- */
+        const noBtn = document.getElementById('no-btn');
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        function celebrate() {
+            alert("Yay! Shan said YES! 💖");
+            // Launch extra confetti/fireworks
+            for(let i=0; i<5; i++) {
+                setTimeout(createFirework, i*300);
+            }
+        }
+
+        /* --- Background Canvas (Particles) --- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.alpha = Math.random() * 0.5;
+                this.color = Math.random() > 0.8 ? '#ec4899' : '#ffffff';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Firework class for celebration
+        class Firework {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height;
+                this.targetY = Math.random() * height/2;
+                this.speed = 5;
+                this.exploded = false;
+                this.particles = [];
+            }
+            update() {
+                if(!this.exploded) {
+                    this.y -= this.speed;
+                    if(this.y <= this.targetY) {
+                        this.exploded = true;
+                        for(let i=0; i<30; i++) {
+                            this.particles.push({
+                                x: this.x, y: this.y,
+                                vx: (Math.random()-0.5)*5,
+                                vy: (Math.random()-0.5)*5,
+                                life: 100
+                            });
+                        }
+                    }
+                } else {
+                    this.particles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.life--;
+                    });
+                    this.particles = this.particles.filter(p => p.life > 0);
+                }
+            }
+            draw() {
+                if(!this.exploded) {
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(this.x, this.y, 2, 10);
+                } else {
+                    this.particles.forEach(p => {
+                        ctx.fillStyle = `hsl(${Math.random()*360}, 100%, 50%)`;
+                        ctx.fillRect(p.x, p.y, 3, 3);
+                    });
+                }
+            }
+        }
+
+        let fireworks = [];
+        function createFirework() {
+            fireworks.push(new Firework());
+        }
+
+        // Animation Loop
+        for(let i=0; i<50; i++) particles.push(new Particle());
+        
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Gradient Background
+            const grad = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width);
+            grad.addColorStop(0, '#2a0a18');
+            grad.addColorStop(1, '#050005');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0,0,width,height);
+
+            particles.forEach(p => { p.update(); p.draw(); });
+            
+            fireworks.forEach((f, i) => {
+                f.update();
+                f.draw();
+                if(f.exploded && f.particles.length === 0) fireworks.splice(i, 1);
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+    </script>
+</body>
+</html>
