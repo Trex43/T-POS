@@ -1,0 +1,337 @@
+/* Custom Styles for TAJ Pharmacy Management System */
+
+/* Color Palette */
+:root {
+    --primary-color: #1e3a8a;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --info-color: #06b6d4;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --light-color: #f8fafc;
+    --dark-color: #1e293b;
+    --enterprise-blue: #1e3a8a;
+    --enterprise-gray: #64748b;
+    --enterprise-dark: #0f172a;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--enterprise-gray) 0%, #ffffff 100%);
+    min-height: 100vh;
+    color: var(--dark-color);
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%) !important;
+    box-shadow: 0 2px 10px var(--shadow);
+    border: none;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: white !important;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.navbar-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: all 0.3s ease;
+    overflow: visible;
+}
+
+.card:hover {
+    box-shadow: 0 8px 30px var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem;
+}
+
+.card-body {
+    padding: 2rem;
+    overflow: visible;
+}
+
+/* Stats Cards */
+.stats-card {
+    background: linear-gradient(135deg, white 0%, var(--enterprise-gray) 100%);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    background: linear-gradient(135deg, white 0%, #e3f2fd 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow-hover);
+}
+
+.stats-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-right: 1rem;
+}
+
+.stats-icon.categories { background: linear-gradient(135deg, var(--primary-color), #0056b3); color: white; }
+.stats-icon.suppliers { background: linear-gradient(135deg, var(--secondary-color), #495057); color: white; }
+.stats-icon.products { background: linear-gradient(135deg, var(--warning-color), #e0a800); color: white; }
+.stats-icon.stocks { background: linear-gradient(135deg, var(--info-color), #138496); color: white; }
+
+.stats-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+/* Tables */
+.table {
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+.table thead th {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(74, 144, 226, 0.05);
+}
+
+.table td {
+    position: relative;
+}
+
+.dataTables_wrapper {
+    overflow: visible !important;
+}
+
+.dropdown-menu {
+    z-index: 1070;
+}
+
+.btn-group {
+    position: relative;
+}
+
+.table tbody tr.bg-danger {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%) !important;
+}
+
+.table tbody tr.bg-danger:hover {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.2) 0%, rgba(220, 53, 69, 0.1) 100%) !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 25px;
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%);
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--enterprise-dark) 0%, var(--enterprise-blue) 100%);
+    box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color) 0%, #1e7e34 100%);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34 0%, var(--success-color) 100%);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Forms */
+.form-control {
+    border-radius: 10px;
+    border: 2px solid var(--enterprise-gray);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--enterprise-blue);
+    box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+/* Modals */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: 15px 15px 0 0;
+}
+
+/* Page Container */
+#page-container {
+    padding: 2rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stats-card {
+        margin-bottom: 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--enterprise-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--enterprise-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--enterprise-dark);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+h3.center {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--enterprise-blue);
+}
+
+/* Links */
+a {
+    color: var(--enterprise-blue);
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--enterprise-dark);
+    text-decoration: none;
+}
+
+/* Utility Classes */
+.shadow-sm-custom {
+    box-shadow: 0 2px 10px var(--shadow) !important;
+}
+
+.shadow-lg-custom {
+    box-shadow: 0 10px 40px var(--shadow-hover) !important;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--enterprise-blue) 0%, var(--enterprise-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
