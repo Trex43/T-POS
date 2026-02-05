@@ -1,0 +1,5 @@
+- [x] Restructure the main layout in index.php to use flexbox with sidebar on left and content on right
+- [x] Convert the top navbar to a vertical sidebar
+- [x] Update CSS styles for the new layout
+- [x] Ensure responsiveness for mobile devices
+- [x] Test the layout and navigation
